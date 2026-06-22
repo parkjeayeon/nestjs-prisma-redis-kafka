@@ -28,7 +28,8 @@ export class ProductRepository {
     return tx.$queryRaw<product[]>`
       SELECT *
       FROM product
-      WHERE id IN (${Prisma.join(productIds)}) FROM product;
+      WHERE id IN (${Prisma.join(productIds)})
+      FOR UPDATE;
     `;
   }
 
@@ -39,11 +40,7 @@ export class ProductRepository {
   ) {
     await tx.product.update({
       where: { id: productId },
-      data: {
-        qty: {
-          decrement: qty,
-        },
-      },
+      data: { qty: { decrement: qty } },
     });
   }
 }

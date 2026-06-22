@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CartController } from './cart.controller';
-import { CartService } from './domain/cart.service';
+import { CartService } from '../../domain/cart.service';
 
 describe('CartController', () => {
   let controller: CartController;

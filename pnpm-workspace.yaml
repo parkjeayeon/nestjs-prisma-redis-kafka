@@ -1,0 +1,7 @@
+allowBuilds:
+  "@prisma/engines": true
+  prisma: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - electron-to-chromium
+  - yargs

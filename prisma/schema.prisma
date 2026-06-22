@@ -1,0 +1,46 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/common/db/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model cart {
+  id          Int       @id @default(autoincrement())
+  customer_id Int?
+  product_id  Int?
+  unit_price  Int?
+  qty         Int?
+  created_at  DateTime? @db.Timestamp(6)
+  updated_at  DateTime? @db.Timestamp(6)
+}
+
+model order {
+  id          Int       @id @default(autoincrement())
+  customer_id Int?
+  order_no    String?   @db.VarChar(255)
+  total_price Int?
+  status      String?   @db.VarChar(255)
+  created_at  DateTime? @db.Timestamp(6)
+  updated_at  DateTime? @db.Timestamp(6)
+}
+
+model orders_detail {
+  id         Int       @id @default(autoincrement())
+  order_no   String?   @db.VarChar(255)
+  product_id Int?
+  unit_price Int?
+  qty        Int?
+  created_at DateTime? @db.Timestamp(6)
+  updated_at DateTime? @db.Timestamp(6)
+}
+
+model product {
+  id           Int     @id @default(autoincrement())
+  product_name String? @db.VarChar(255)
+  price        Int?
+  qty          Int?
+}

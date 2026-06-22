@@ -7,7 +7,7 @@ import {
 import { CreateOrderDetailDto } from '../domain/dto/create-order.detail.dto';
 
 @Injectable()
-export class OrderRepository {
+export class OrderDetailRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async getOrderDetailById(id: number): Promise<orderDetail | null> {

@@ -201,7 +201,7 @@ export type orderGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type OrderGroupByOutputType = {
   id: number
-  customer_id: number | null
+  customer_id: number
   order_no: string | null
   total_price: number | null
   status: string | null
@@ -234,7 +234,7 @@ export type orderWhereInput = {
   OR?: Prisma.orderWhereInput[]
   NOT?: Prisma.orderWhereInput | Prisma.orderWhereInput[]
   id?: Prisma.IntFilter<"order"> | number
-  customer_id?: Prisma.IntNullableFilter<"order"> | number | null
+  customer_id?: Prisma.IntFilter<"order"> | number
   order_no?: Prisma.StringNullableFilter<"order"> | string | null
   total_price?: Prisma.IntNullableFilter<"order"> | number | null
   status?: Prisma.StringNullableFilter<"order"> | string | null
@@ -244,7 +244,7 @@ export type orderWhereInput = {
 
 export type orderOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  customer_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  customer_id?: Prisma.SortOrder
   order_no?: Prisma.SortOrderInput | Prisma.SortOrder
   total_price?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -257,7 +257,7 @@ export type orderWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.orderWhereInput | Prisma.orderWhereInput[]
   OR?: Prisma.orderWhereInput[]
   NOT?: Prisma.orderWhereInput | Prisma.orderWhereInput[]
-  customer_id?: Prisma.IntNullableFilter<"order"> | number | null
+  customer_id?: Prisma.IntFilter<"order"> | number
   order_no?: Prisma.StringNullableFilter<"order"> | string | null
   total_price?: Prisma.IntNullableFilter<"order"> | number | null
   status?: Prisma.StringNullableFilter<"order"> | string | null
@@ -267,7 +267,7 @@ export type orderWhereUniqueInput = Prisma.AtLeast<{
 
 export type orderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  customer_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  customer_id?: Prisma.SortOrder
   order_no?: Prisma.SortOrderInput | Prisma.SortOrder
   total_price?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -285,7 +285,7 @@ export type orderScalarWhereWithAggregatesInput = {
   OR?: Prisma.orderScalarWhereWithAggregatesInput[]
   NOT?: Prisma.orderScalarWhereWithAggregatesInput | Prisma.orderScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"order"> | number
-  customer_id?: Prisma.IntNullableWithAggregatesFilter<"order"> | number | null
+  customer_id?: Prisma.IntWithAggregatesFilter<"order"> | number
   order_no?: Prisma.StringNullableWithAggregatesFilter<"order"> | string | null
   total_price?: Prisma.IntNullableWithAggregatesFilter<"order"> | number | null
   status?: Prisma.StringNullableWithAggregatesFilter<"order"> | string | null
@@ -294,7 +294,7 @@ export type orderScalarWhereWithAggregatesInput = {
 }
 
 export type orderCreateInput = {
-  customer_id?: number | null
+  customer_id: number
   order_no?: string | null
   total_price?: number | null
   status?: string | null
@@ -304,7 +304,7 @@ export type orderCreateInput = {
 
 export type orderUncheckedCreateInput = {
   id?: number
-  customer_id?: number | null
+  customer_id: number
   order_no?: string | null
   total_price?: number | null
   status?: string | null
@@ -313,7 +313,7 @@ export type orderUncheckedCreateInput = {
 }
 
 export type orderUpdateInput = {
-  customer_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  customer_id?: Prisma.IntFieldUpdateOperationsInput | number
   order_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total_price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -323,7 +323,7 @@ export type orderUpdateInput = {
 
 export type orderUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  customer_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  customer_id?: Prisma.IntFieldUpdateOperationsInput | number
   order_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total_price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -333,7 +333,7 @@ export type orderUncheckedUpdateInput = {
 
 export type orderCreateManyInput = {
   id?: number
-  customer_id?: number | null
+  customer_id: number
   order_no?: string | null
   total_price?: number | null
   status?: string | null
@@ -342,7 +342,7 @@ export type orderCreateManyInput = {
 }
 
 export type orderUpdateManyMutationInput = {
-  customer_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  customer_id?: Prisma.IntFieldUpdateOperationsInput | number
   order_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total_price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -352,7 +352,7 @@ export type orderUpdateManyMutationInput = {
 
 export type orderUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  customer_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  customer_id?: Prisma.IntFieldUpdateOperationsInput | number
   order_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   total_price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -455,7 +455,7 @@ export type $orderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    customer_id: number | null
+    customer_id: number
     order_no: string | null
     total_price: number | null
     status: string | null
@@ -1090,7 +1090,7 @@ export type orderCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   /**
    * The data needed to create a order.
    */
-  data?: Prisma.XOR<Prisma.orderCreateInput, Prisma.orderUncheckedCreateInput>
+  data: Prisma.XOR<Prisma.orderCreateInput, Prisma.orderUncheckedCreateInput>
 }
 
 /**

@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { OrderService } from './domain/order.service';
-import { OrderController } from './order.controller';
+import { OrderController } from './presentation/controller/order.controller';
 
 @Module({
   controllers: [OrderController],

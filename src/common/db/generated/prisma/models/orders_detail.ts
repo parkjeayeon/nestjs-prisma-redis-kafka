@@ -207,8 +207,8 @@ export type Orders_detailGroupByOutputType = {
   id: number
   order_no: string | null
   product_id: number | null
-  unit_price: number | null
-  qty: number | null
+  unit_price: number
+  qty: number
   created_at: Date | null
   updated_at: Date | null
   _count: Orders_detailCountAggregateOutputType | null
@@ -240,8 +240,8 @@ export type orders_detailWhereInput = {
   id?: Prisma.IntFilter<"orders_detail"> | number
   order_no?: Prisma.StringNullableFilter<"orders_detail"> | string | null
   product_id?: Prisma.IntNullableFilter<"orders_detail"> | number | null
-  unit_price?: Prisma.IntNullableFilter<"orders_detail"> | number | null
-  qty?: Prisma.IntNullableFilter<"orders_detail"> | number | null
+  unit_price?: Prisma.IntFilter<"orders_detail"> | number
+  qty?: Prisma.IntFilter<"orders_detail"> | number
   created_at?: Prisma.DateTimeNullableFilter<"orders_detail"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"orders_detail"> | Date | string | null
 }
@@ -250,8 +250,8 @@ export type orders_detailOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   order_no?: Prisma.SortOrderInput | Prisma.SortOrder
   product_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  unit_price?: Prisma.SortOrderInput | Prisma.SortOrder
-  qty?: Prisma.SortOrderInput | Prisma.SortOrder
+  unit_price?: Prisma.SortOrder
+  qty?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
 }
@@ -263,8 +263,8 @@ export type orders_detailWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.orders_detailWhereInput | Prisma.orders_detailWhereInput[]
   order_no?: Prisma.StringNullableFilter<"orders_detail"> | string | null
   product_id?: Prisma.IntNullableFilter<"orders_detail"> | number | null
-  unit_price?: Prisma.IntNullableFilter<"orders_detail"> | number | null
-  qty?: Prisma.IntNullableFilter<"orders_detail"> | number | null
+  unit_price?: Prisma.IntFilter<"orders_detail"> | number
+  qty?: Prisma.IntFilter<"orders_detail"> | number
   created_at?: Prisma.DateTimeNullableFilter<"orders_detail"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableFilter<"orders_detail"> | Date | string | null
 }, "id">
@@ -273,8 +273,8 @@ export type orders_detailOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   order_no?: Prisma.SortOrderInput | Prisma.SortOrder
   product_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  unit_price?: Prisma.SortOrderInput | Prisma.SortOrder
-  qty?: Prisma.SortOrderInput | Prisma.SortOrder
+  unit_price?: Prisma.SortOrder
+  qty?: Prisma.SortOrder
   created_at?: Prisma.SortOrderInput | Prisma.SortOrder
   updated_at?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.orders_detailCountOrderByAggregateInput
@@ -291,8 +291,8 @@ export type orders_detailScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"orders_detail"> | number
   order_no?: Prisma.StringNullableWithAggregatesFilter<"orders_detail"> | string | null
   product_id?: Prisma.IntNullableWithAggregatesFilter<"orders_detail"> | number | null
-  unit_price?: Prisma.IntNullableWithAggregatesFilter<"orders_detail"> | number | null
-  qty?: Prisma.IntNullableWithAggregatesFilter<"orders_detail"> | number | null
+  unit_price?: Prisma.IntWithAggregatesFilter<"orders_detail"> | number
+  qty?: Prisma.IntWithAggregatesFilter<"orders_detail"> | number
   created_at?: Prisma.DateTimeNullableWithAggregatesFilter<"orders_detail"> | Date | string | null
   updated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"orders_detail"> | Date | string | null
 }
@@ -300,8 +300,8 @@ export type orders_detailScalarWhereWithAggregatesInput = {
 export type orders_detailCreateInput = {
   order_no?: string | null
   product_id?: number | null
-  unit_price?: number | null
-  qty?: number | null
+  unit_price: number
+  qty: number
   created_at?: Date | string | null
   updated_at?: Date | string | null
 }
@@ -310,8 +310,8 @@ export type orders_detailUncheckedCreateInput = {
   id?: number
   order_no?: string | null
   product_id?: number | null
-  unit_price?: number | null
-  qty?: number | null
+  unit_price: number
+  qty: number
   created_at?: Date | string | null
   updated_at?: Date | string | null
 }
@@ -319,8 +319,8 @@ export type orders_detailUncheckedCreateInput = {
 export type orders_detailUpdateInput = {
   order_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   product_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  unit_price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  qty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  unit_price?: Prisma.IntFieldUpdateOperationsInput | number
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -329,8 +329,8 @@ export type orders_detailUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   order_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   product_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  unit_price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  qty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  unit_price?: Prisma.IntFieldUpdateOperationsInput | number
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -339,8 +339,8 @@ export type orders_detailCreateManyInput = {
   id?: number
   order_no?: string | null
   product_id?: number | null
-  unit_price?: number | null
-  qty?: number | null
+  unit_price: number
+  qty: number
   created_at?: Date | string | null
   updated_at?: Date | string | null
 }
@@ -348,8 +348,8 @@ export type orders_detailCreateManyInput = {
 export type orders_detailUpdateManyMutationInput = {
   order_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   product_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  unit_price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  qty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  unit_price?: Prisma.IntFieldUpdateOperationsInput | number
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -358,8 +358,8 @@ export type orders_detailUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   order_no?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   product_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  unit_price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  qty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  unit_price?: Prisma.IntFieldUpdateOperationsInput | number
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
   created_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -459,8 +459,8 @@ export type $orders_detailPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: number
     order_no: string | null
     product_id: number | null
-    unit_price: number | null
-    qty: number | null
+    unit_price: number
+    qty: number
     created_at: Date | null
     updated_at: Date | null
   }, ExtArgs["result"]["orders_detail"]>
@@ -1092,7 +1092,7 @@ export type orders_detailCreateArgs<ExtArgs extends runtime.Types.Extensions.Int
   /**
    * The data needed to create a orders_detail.
    */
-  data?: Prisma.XOR<Prisma.orders_detailCreateInput, Prisma.orders_detailUncheckedCreateInput>
+  data: Prisma.XOR<Prisma.orders_detailCreateInput, Prisma.orders_detailUncheckedCreateInput>
 }
 
 /**

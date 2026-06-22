@@ -17,3 +17,13 @@ export class CreateOrderDto {
     };
   }
 }
+
+export class CreateResultOrderDto {
+  id: number;
+  isSuccess: boolean;
+
+  constructor(dto: { id: number; isSuccess: boolean }) {
+    this.id = dto.id;
+    this.isSuccess = dto.isSuccess;
+  }
+}

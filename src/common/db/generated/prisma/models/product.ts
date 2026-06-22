@@ -184,8 +184,8 @@ export type productGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProductGroupByOutputType = {
   id: number
   product_name: string | null
-  price: number | null
-  qty: number | null
+  price: number
+  qty: number
   _count: ProductCountAggregateOutputType | null
   _avg: ProductAvgAggregateOutputType | null
   _sum: ProductSumAggregateOutputType | null
@@ -214,15 +214,15 @@ export type productWhereInput = {
   NOT?: Prisma.productWhereInput | Prisma.productWhereInput[]
   id?: Prisma.IntFilter<"product"> | number
   product_name?: Prisma.StringNullableFilter<"product"> | string | null
-  price?: Prisma.IntNullableFilter<"product"> | number | null
-  qty?: Prisma.IntNullableFilter<"product"> | number | null
+  price?: Prisma.IntFilter<"product"> | number
+  qty?: Prisma.IntFilter<"product"> | number
 }
 
 export type productOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   product_name?: Prisma.SortOrderInput | Prisma.SortOrder
-  price?: Prisma.SortOrderInput | Prisma.SortOrder
-  qty?: Prisma.SortOrderInput | Prisma.SortOrder
+  price?: Prisma.SortOrder
+  qty?: Prisma.SortOrder
 }
 
 export type productWhereUniqueInput = Prisma.AtLeast<{
@@ -231,15 +231,15 @@ export type productWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.productWhereInput[]
   NOT?: Prisma.productWhereInput | Prisma.productWhereInput[]
   product_name?: Prisma.StringNullableFilter<"product"> | string | null
-  price?: Prisma.IntNullableFilter<"product"> | number | null
-  qty?: Prisma.IntNullableFilter<"product"> | number | null
+  price?: Prisma.IntFilter<"product"> | number
+  qty?: Prisma.IntFilter<"product"> | number
 }, "id">
 
 export type productOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   product_name?: Prisma.SortOrderInput | Prisma.SortOrder
-  price?: Prisma.SortOrderInput | Prisma.SortOrder
-  qty?: Prisma.SortOrderInput | Prisma.SortOrder
+  price?: Prisma.SortOrder
+  qty?: Prisma.SortOrder
   _count?: Prisma.productCountOrderByAggregateInput
   _avg?: Prisma.productAvgOrderByAggregateInput
   _max?: Prisma.productMaxOrderByAggregateInput
@@ -253,54 +253,54 @@ export type productScalarWhereWithAggregatesInput = {
   NOT?: Prisma.productScalarWhereWithAggregatesInput | Prisma.productScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"product"> | number
   product_name?: Prisma.StringNullableWithAggregatesFilter<"product"> | string | null
-  price?: Prisma.IntNullableWithAggregatesFilter<"product"> | number | null
-  qty?: Prisma.IntNullableWithAggregatesFilter<"product"> | number | null
+  price?: Prisma.IntWithAggregatesFilter<"product"> | number
+  qty?: Prisma.IntWithAggregatesFilter<"product"> | number
 }
 
 export type productCreateInput = {
   product_name?: string | null
-  price?: number | null
-  qty?: number | null
+  price: number
+  qty: number
 }
 
 export type productUncheckedCreateInput = {
   id?: number
   product_name?: string | null
-  price?: number | null
-  qty?: number | null
+  price: number
+  qty: number
 }
 
 export type productUpdateInput = {
   product_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  qty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type productUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   product_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  qty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type productCreateManyInput = {
   id?: number
   product_name?: string | null
-  price?: number | null
-  qty?: number | null
+  price: number
+  qty: number
 }
 
 export type productUpdateManyMutationInput = {
   product_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  qty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type productUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   product_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  price?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  qty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type productCountOrderByAggregateInput = {
@@ -374,8 +374,8 @@ export type $productPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     product_name: string | null
-    price: number | null
-    qty: number | null
+    price: number
+    qty: number
   }, ExtArgs["result"]["product"]>
   composites: {}
 }
@@ -1002,7 +1002,7 @@ export type productCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * The data needed to create a product.
    */
-  data?: Prisma.XOR<Prisma.productCreateInput, Prisma.productUncheckedCreateInput>
+  data: Prisma.XOR<Prisma.productCreateInput, Prisma.productUncheckedCreateInput>
 }
 
 /**

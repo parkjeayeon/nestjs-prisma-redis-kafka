@@ -8,6 +8,7 @@ import { isNumber } from '@nestjs/common/utils/shared.utils';
 import { CreateOrderDetailDto } from './dto/create-order.detail.dto';
 import { OrderRepository } from '../infra/order.repository';
 import { OrderDetailRepository } from '../infra/order.detail.repository';
+import { CartRedisRepository } from '../../cart/infra/cart.redis.repository';
 
 @Injectable()
 export class OrderService {
@@ -17,6 +18,7 @@ export class OrderService {
     private readonly orderRepository: OrderRepository,
     private readonly orderDetailRepository: OrderDetailRepository,
     private readonly prisma: PrismaService,
+    private readonly cartRedisRepository: CartRedisRepository,
   ) {}
 
   async create(
@@ -24,13 +26,15 @@ export class OrderService {
   ): Promise<CreateResultOrderDto> {
     const { customerId } = createRequestOrderDto;
 
-    const cartInfo = await this.cartRepository.getCartByCustomerId(customerId);
+    const cartInfo =
+      await this.cartRedisRepository.getCartsByCustomerId(customerId);
     if (!cartInfo || cartInfo.length === 0) {
       throw new Error('장바구니 정보가 없습니다.');
     }
 
     const result: boolean = await this.prisma.$transaction(async (tx) => {
-      this.cartRepository.deleteCart(customerId, tx);
+      // Prisma
+      // this.cartRepository.deleteCart(customerId, tx);
       const productIds = cartInfo
         .map((item) => item.product_id)
         .filter((p) => isNumber(p));
@@ -94,6 +98,11 @@ export class OrderService {
 
       return true;
     });
+
+    // Redis
+    if (result) {
+      this.cartRedisRepository.deleteCarts(customerId);
+    }
 
     return new CreateResultOrderDto({
       id: customerId,

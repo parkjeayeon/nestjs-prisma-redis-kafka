@@ -1,4 +1,5 @@
 import { cart } from '../../../common/db/generated/prisma/client';
+import { CartEntity } from '../entity/cart.entity';
 
 export class CreateCartDto {
   customerId: number;
@@ -21,24 +22,35 @@ export class CreateCartDto {
 }
 
 export class CreateResultCartDto {
-  id: number;
+  // id/타임스탬프는 Prisma 경로에만 존재하고 Redis 장바구니에는 없으므로 optional.
+  id?: number;
   customerId: number;
   productId: number;
   unitPrice: number;
   qty: number;
-  createdAt: Date;
-  updatedAt: Date | null;
+  createdAt?: Date;
+  updatedAt?: Date | null;
 
   // Prisma 엔티티를 DTO로 변환
-  static of(prismaCart: cart): CreateResultCartDto {
+  static of(dto: cart): CreateResultCartDto {
     return {
-      id: prismaCart.id,
-      customerId: prismaCart.customer_id,
-      productId: prismaCart.product_id!,
-      unitPrice: prismaCart.unit_price,
-      qty: prismaCart.qty,
-      createdAt: prismaCart.created_at!,
-      updatedAt: prismaCart.updated_at,
+      id: dto.id,
+      customerId: dto.customer_id,
+      productId: dto.product_id!,
+      unitPrice: dto.unit_price,
+      qty: dto.qty,
+      createdAt: dto.created_at!,
+      updatedAt: dto.updated_at,
+    };
+  }
+
+  // Redis 엔티티를 DTO로 변환 (id/타임스탬프는 Redis에 없으므로 생략)
+  static ofEntity(entity: CartEntity): CreateResultCartDto {
+    return {
+      customerId: entity.customer_id,
+      productId: entity.product_id,
+      unitPrice: entity.unit_price,
+      qty: entity.qty,
     };
   }
 }

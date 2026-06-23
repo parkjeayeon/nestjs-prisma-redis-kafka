@@ -9,7 +9,6 @@ import {
 } from '@nestjs/common';
 import { CartService } from '../../domain/cart.service';
 import { CreateCartDto } from '../dto/create-cart.dto';
-import { UpdateCartDto } from '../dto/update-cart.dto';
 
 @Controller('cart')
 export class CartController {
@@ -27,7 +26,7 @@ export class CartController {
   //
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.cartService.findOne(+id);
+    return this.cartService.findOne(id);
   }
   //
   // @Patch(':id')

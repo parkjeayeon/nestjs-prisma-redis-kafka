@@ -5,6 +5,7 @@ import { OrderRepository } from './infra/order.repository';
 import { OrderDetailRepository } from './infra/order.detail.repository';
 import { CartRepository } from '../cart/infra/cart.repository';
 import { ProductRepository } from '../product/infra/product.repository';
+import { CartRedisRepository } from '../cart/infra/cart.redis.repository';
 
 @Module({
   controllers: [OrderController],
@@ -13,6 +14,7 @@ import { ProductRepository } from '../product/infra/product.repository';
     OrderRepository,
     OrderDetailRepository,
     CartRepository,
+    CartRedisRepository,
     ProductRepository,
   ],
 })

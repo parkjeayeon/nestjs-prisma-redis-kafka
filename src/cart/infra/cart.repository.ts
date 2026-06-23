@@ -7,8 +7,8 @@ import { CreateCartDto } from '../domain/dto/create-cart.dto';
 export class CartRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async getCartById(id: number): Promise<cart | null> {
-    return this.prisma.cart.findUnique({
+  async getCartById(id: number): Promise<cart> {
+    return this.prisma.cart.findUniqueOrThrow({
       where: { id },
     });
   }

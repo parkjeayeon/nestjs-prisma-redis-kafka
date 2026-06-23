@@ -18,7 +18,7 @@ export class CartRepository {
     return this.prisma.cart.create({ data: cartData });
   }
 
-  async getCartByCustomerIds(
+  async getCartByCustomerId(
     id: number,
     tx: Prisma.TransactionClient = this.prisma,
   ): Promise<cart[]> {

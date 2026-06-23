@@ -24,7 +24,7 @@ export class OrderService {
   ): Promise<CreateResultOrderDto> {
     const { customerId } = createRequestOrderDto;
 
-    const cartInfo = await this.cartRepository.getCartByCustomerIds(customerId);
+    const cartInfo = await this.cartRepository.getCartByCustomerId(customerId);
     if (!cartInfo || cartInfo.length === 0) {
       throw new Error('장바구니 정보가 없습니다.');
     }
@@ -82,6 +82,12 @@ export class OrderService {
         const detailWithOrderNo = { ...detail, order_no: orderNo };
         await this.orderDetailRepository.createOrderDetail(
           detailWithOrderNo,
+          tx,
+        );
+
+        await this.productRepository.updateProductByIds(
+          detailWithOrderNo.product_id,
+          detailWithOrderNo.qty,
           tx,
         );
       }

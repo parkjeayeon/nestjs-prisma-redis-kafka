@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { CreateCartDto } from '../domain/dto/create-cart.dto';
 import { InjectRedis } from '@nestjs-modules/ioredis';
 import Redis from 'ioredis';
 import { CartEntity } from '../domain/entity/cart.entity';
@@ -110,66 +109,47 @@ export class CartRedisRepository {
   }
 
   /**
-   * 장바구니에 상품 담기 (생성 또는 수량 누적)
-   *
-   * [흐름]
-   * 같은 상품을 이미 담았는지 먼저 확인한 뒤,
-   *  1) 이미 있고 단가도 같으면 → 수량을 "합산"해서 갱신
-   *  2) 이미 있는데 단가가 다르면 → 사실상 다른 조건의 상품이므로 새 값으로 덮어씀
-   *  3) 처음 담는 상품이면     → 그대로 저장
-   * 마지막에 TTL을 걸어 일정 시간이 지나면 장바구니가 자동으로 만료되게 한다.
+   * 특정 고객의 특정 상품 한 건 조회 (순수 데이터 접근)
+   * 없으면 null. "단가:수량" 문자열을 CartEntity로 역변환한다.
+   * (누적 여부 판단 등 도메인 규칙은 service가 담당)
    */
-  async createCart(createCartDto: CreateCartDto): Promise<CartEntity> {
-    const cartKey = `commerceCart:${createCartDto.customerId}`;
-    const productKey = `commerceProductWith:${createCartDto.productId}`;
+  async getItem(
+    customerId: number,
+    productId: number,
+  ): Promise<CartEntity | null> {
+    const cartKey = `commerceCart:${customerId}`;
+    const productKey = `commerceProductWith:${productId}`;
 
-    // 장바구니에서 현재 상품 정보 가져오기
-    const existingItem = await this.redis.hget(cartKey, productKey);
+    const value = await this.redis.hget(cartKey, productKey);
 
-    // 최종적으로 저장되는 수량. 기본은 요청 수량이며, 누적 분기에서만 갱신된다.
-    // 반환값을 이 변수로 맞춰 "저장된 값"과 "돌려주는 값"이 어긋나지 않게 한다.
-    let resultQty = createCartDto.qty;
-
-    // 기존에 장바구니에 있던 상품이 있으면 qty를 더함
-    if (existingItem) {
-      const [existingUnitPrice, existingQty] = existingItem
-        .split(':')
-        .map(Number);
-
-      // 가격이 동일하다면 수량만 합산
-      if (existingUnitPrice === createCartDto.unitPrice) {
-        resultQty = existingQty + createCartDto.qty;
-        await this.redis.hset(
-          cartKey,
-          productKey,
-          `${createCartDto.unitPrice}:${resultQty}`,
-        );
-      } else {
-        // 가격이 다르면 덮어쓰거나 예외 처리 (필요에 따라 다르게 처리 가능)
-        await this.redis.hset(
-          cartKey,
-          productKey,
-          `${createCartDto.unitPrice}:${createCartDto.qty}`,
-        );
-      }
-    } else {
-      // 장바구니에 해당 상품이 없다면 신규 추가
-      await this.redis.hset(
-        cartKey,
-        productKey,
-        `${createCartDto.unitPrice}:${createCartDto.qty}`,
-      );
+    if (!value) {
+      return null;
     }
 
-    // TTL 설정
-    const ttl = 3600;
-    await this.redis.expire(cartKey, ttl);
-
+    const [unitPrice, qty] = value.split(':');
     return {
-      customer_id: createCartDto.customerId,
-      product_id: createCartDto.productId,
-      unit_price: createCartDto.unitPrice,
-      qty: resultQty,
+      customer_id: customerId,
+      product_id: productId,
+      unit_price: Number(unitPrice),
+      qty: Number(qty),
     };
+  }
+
+  /**
+   * 특정 고객의 특정 상품 한 건 저장 + 장바구니 TTL 갱신 (순수 데이터 접근)
+   * 최종 단가/수량은 호출자(service)가 도메인 규칙으로 계산해서 넘긴다.
+   */
+  async saveItem(
+    customerId: number,
+    productId: number,
+    unitPrice: number,
+    qty: number,
+    ttlSeconds: number = 3600,
+  ): Promise<void> {
+    const cartKey = `commerceCart:${customerId}`;
+    const productKey = `commerceProductWith:${productId}`;
+
+    await this.redis.hset(cartKey, productKey, `${unitPrice}:${qty}`);
+    await this.redis.expire(cartKey, ttlSeconds);
   }
 }

@@ -9,6 +9,13 @@ import {
 } from '@nestjs/common';
 import { CartService } from '../../domain/cart.service';
 import { CreateCartDto } from '../dto/create-cart.dto';
+import {
+  Ctx,
+  EventPattern,
+  KafkaContext,
+  Payload,
+} from '@nestjs/microservices';
+import { KafkaCartDto } from '../../../order/presentation/dto/kafka-cart.dto';
 
 @Controller('cart')
 export class CartController {
@@ -19,23 +26,18 @@ export class CartController {
     return this.cartService.create(createCartDto);
   }
 
-  // @Get()
-  // findAll() {
-  //   return this.cartService.findAll();
-  // }
-  //
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.cartService.findOne(id);
+  @EventPattern('cart.delete')
+  async orderCollect(
+    @Payload() data: KafkaCartDto,
+    @Ctx() context: KafkaContext,
+  ) {
+    console.log('cart.delete', data);
+    await this.cartService.cartForOrder(data);
   }
-  //
-  // @Patch(':id')
-  // update(@Param('id') id: string, @Body() updateCartDto: UpdateCartDto) {
-  //   return this.cartService.update(+id, updateCartDto);
-  // }
-  //
-  // @Delete(':id')
-  // remove(@Param('id') id: string) {
-  //   return this.cartService.remove(+id);
+
+  // Redis
+  // @Get(':id')
+  // findOne(@Param('id') id: string) {
+  //   return this.cartService.findOne(id);
   // }
 }

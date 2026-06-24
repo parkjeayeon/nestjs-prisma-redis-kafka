@@ -74,7 +74,7 @@ export class CartRedisRepository {
 
     // hkeys: 해당 Hash 안의 모든 필드명(상품 키) 목록만 가져온다.
     const productKeys = await this.redis.hkeys(cartKey);
-
+    console.log(productKeys);
     // hdel은 인자로 받은 필드들을 지운다. 필드가 하나도 없으면 호출 자체가 의미 없고,
     // 빈 배열을 펼쳐 넘기면 에러가 날 수 있으므로 길이를 먼저 확인한다.
     if (productKeys.length > 0) {

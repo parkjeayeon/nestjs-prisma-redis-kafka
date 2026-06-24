@@ -5,6 +5,7 @@ import { CartRedisRepository } from '../infra/cart.redis.repository';
 import { CreateResultCartDto } from './dto/create-cart.dto';
 import { CartEntity } from './entity/cart.entity';
 import { CartRepository } from '../infra/cart.repository';
+import { KafkaCartDto } from '../../order/presentation/dto/kafka-cart.dto';
 
 @Injectable()
 export class CartService {
@@ -52,14 +53,21 @@ export class CartService {
     });
   }
 
+  // Prisma
   // async findOne(id: number): Promise<CreateResultCartDto> {
   //   const cartInfo: cart = await this.cartRepository.getCartById(id);
   //   return CreateResultCartDto.of(cartInfo);
   // }
 
-  async findOne(id: string): Promise<CreateResultCartDto[]> {
-    const cartInfo: CartEntity[] =
-      await this.cartRedisRepository.getCartById(id);
-    return cartInfo.map((entity) => CreateResultCartDto.ofEntity(entity));
+  // Redis
+  // async findOne(id: string): Promise<CreateResultCartDto[]> {
+  //   const cartInfo: CartEntity[] =
+  //     await this.cartRedisRepository.getCartById(id);
+  //   return cartInfo.map((entity) => CreateResultCartDto.ofEntity(entity));
+  // }
+
+  async cartForOrder(kafkaCartDto: KafkaCartDto): Promise<boolean> {
+    await this.cartRedisRepository.deleteCarts(kafkaCartDto.customerId);
+    return true;
   }
 }

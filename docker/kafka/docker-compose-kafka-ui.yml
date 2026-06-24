@@ -1,0 +1,14 @@
+services:
+  kafka-ui:
+    image: provectuslabs/kafka-ui
+    container_name: kafka-ui
+    depends_on:
+      - kafka-cluster1
+      - kafka-cluster2
+      - kafka-cluster3
+    ports:
+      - "8989:8080"
+    restart: always
+    environment:
+      KAFKA_CLUSTERS_0_NAME: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-cluster1:29092,kafka-cluster2:29092,kafka-cluster3:29092

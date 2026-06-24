@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { CreateRequestOrderDto } from '../presentation/dto/create-order.dto';
 import { CreateOrderDto, CreateResultOrderDto } from './dto/create-order.dto';
 import { CartRepository } from '../../cart/infra/cart.repository';
@@ -9,6 +9,8 @@ import { CreateOrderDetailDto } from './dto/create-order.detail.dto';
 import { OrderRepository } from '../infra/order.repository';
 import { OrderDetailRepository } from '../infra/order.detail.repository';
 import { CartRedisRepository } from '../../cart/infra/cart.redis.repository';
+import { KafkaCartDto } from '../presentation/dto/kafka-cart.dto';
+import { ClientKafka } from '@nestjs/microservices';
 
 @Injectable()
 export class OrderService {
@@ -19,6 +21,7 @@ export class OrderService {
     private readonly orderDetailRepository: OrderDetailRepository,
     private readonly prisma: PrismaService,
     private readonly cartRedisRepository: CartRedisRepository,
+    @Inject('order-kafka') private readonly kafkaProducer: ClientKafka,
   ) {}
 
   async create(
@@ -100,8 +103,14 @@ export class OrderService {
     });
 
     // Redis
+    // if (result) {
+    //   this.cartRedisRepository.deleteCarts(customerId);
+    // }
+
     if (result) {
-      this.cartRedisRepository.deleteCarts(customerId);
+      // Kafka produce 실행!
+      const kafkaCartDto: KafkaCartDto = { customerId };
+      this.kafkaProducer.emit('cart.delete', kafkaCartDto);
     }
 
     return new CreateResultOrderDto({
